@@ -1,6 +1,15 @@
 # Lost earmuffs: identification and replica spec
 
-**Origin:** Bought at Kohl's around 2010–2013. Likely a Kohl's house brand (unconfirmed, see "Brand leads").
+**Origin:** Bought at Kohl's around 2010–2014. **Brand: Mudd** (juniors line, a Kohl's exclusive).
+
+## Strongest leads (check these first, especially the photos)
+- Amazon: "Mudd women/Junior Earmuffs" is a striped knit earmuff with faux-fur trim, made of acrylic, faux fur and plastic. There are two listings, probably two colorways of the same style:
+  - https://www.amazon.com/Mudd-women-Junior-Earmuffs/dp/B00PE5SKV2
+  - https://www.amazon.com/Mudd-women-Junior-Earmuffs/dp/B00PE5U074
+- Pinterest: "Mudd Women's Juniors Faux Fur Striped Ear Muffs": https://www.pinterest.com/pin/mudd-womens-juniors-faux-fur-striped-ear-muffs--416020084336221649/
+- Pinterest pins of Poshmark listings: https://www.pinterest.com/pin/mudd-ear-muffs--438467713717388717/ and https://www.pinterest.com/pin/mudd--624593042058176054/
+- Poshmark (sold): https://poshmark.com/listing/Mudd-Multicolor-Earmuffs-58e024dc7f0a05d2f401cde7
+- Search terms to save on eBay, Poshmark and Mercari: `Mudd earmuffs`, `Mudd striped earmuffs`, `Mudd ear muffs faux fur`, `Mudd juniors earmuffs`. Turn on alerts for each.
 **Style:** Over-the-head earmuffs with a knit-covered padded headband, ear cups with a striped knit face, and a cream sherpa (faux-shearling) rim.
 
 ---
@@ -31,7 +40,7 @@
 \*The photos were taken on an overcast day, so the measured values are darker than the real yarn. The "estimated true" column corrects for that and is the better reference for matching yarn or fabric. Stripes 1–3 are about the same width (~0.5 in each). Stripes 4–5 are slightly narrower and partly tucked under the sherpa at the bottom curve. One photo may show a thin light-gray band below the raspberry stripe.
 
 **Quick description to paste into searches or listings:**
-> Over-the-head earmuffs, cream knit headband, oval ear cups with striped knit faces (dark teal, chartreuse, cream, lavender-gray, raspberry) and cream sherpa / faux shearling trim. Kohl's, ~2010–2013.
+> Mudd over-the-head earmuffs, cream knit headband, oval ear cups with striped knit faces (dark teal, chartreuse, cream, lavender-gray, raspberry) and cream sherpa / faux shearling trim. Kohl's, ~2010–2013.
 
 ---
 
@@ -51,7 +60,7 @@
 4. **Kohl's.** If she bought them with a Kohl's Charge or a Kohl's account, the order history is probably too old to show up. Kohl's customer service *might* be able to look up an old item by description, but it's a long shot.
 
 ### Brand leads (unconfirmed)
-Kohl's house brands that sold cold-weather accessories in 2010–2013: **SO** (juniors), **Mudd**, **Candie's**, **Apt. 9**, **Sonoma Life + Style**, **LC Lauren Conrad** (launched 2011), **ELLE**. A striped-knit-plus-sherpa look at a low price fits SO, Mudd or Candie's best. That's a guess, not something I could verify.
+**Confirmed: Mudd.** Other Kohl's house brands from that era, for reference: **SO** (juniors), **Mudd**, **Candie's**, **Apt. 9**, **Sonoma Life + Style**, **LC Lauren Conrad** (launched 2011), **ELLE**. A striped-knit-plus-sherpa look at a low price fits SO, Mudd or Candie's best. That's a guess, not something I could verify.
 
 ---
 
