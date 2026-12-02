@@ -9,6 +9,7 @@ import webbrowser
 from logging.handlers import RotatingFileHandler
 
 from japanflights import autostart
+from japanflights.config import default_settings
 from japanflights.engine import Engine
 from japanflights.paths import data_dir
 from japanflights.server import make_server, ping
@@ -24,6 +25,12 @@ def _setup_logging():
     h = RotatingFileHandler(d / "app.log", maxBytes=1_000_000, backupCount=2, encoding="utf-8")
     h.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
     logging.basicConfig(level=logging.INFO, handlers=[h])
+
+
+def seed_default_search(store: Store):
+    """First launch: start with her trip already filled in, so she only has to press Start."""
+    if store.current_search() is None:
+        store.save_settings(default_settings())
 
 
 def _tray_image():
@@ -62,6 +69,7 @@ def main(argv=None):
             log.exception("notification failed")
 
     store = Store(data_dir() / "tracker.sqlite")
+    seed_default_search(store)
     engine = Engine(store, notify=notify)
     try:
         server = make_server(engine, store, args.port, autostart=autostart)

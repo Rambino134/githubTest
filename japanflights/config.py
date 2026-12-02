@@ -106,3 +106,15 @@ def build_trips(s: SearchSettings) -> list[Trip]:
                     trips.append(Trip(o, d, day, ret))
         day += timedelta(days=1)
     return trips
+
+
+def default_settings() -> SearchSettings:
+    """The trip she's planning: Chicago to Japan, leaving late May, ~2 weeks."""
+    return SearchSettings(
+        origins=["ORD"],
+        destinations=list(DEFAULT_DESTINATIONS),
+        earliest_depart=date(2027, 5, 22),
+        latest_return=date(2027, 6, 14),
+        min_nights=12,
+        max_nights=16,
+    )

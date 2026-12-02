@@ -17,8 +17,6 @@ jobs:
         include:
           - os: windows-latest
             artifact: JapanFlightFinder-Windows
-          - os: macos-latest
-            artifact: JapanFlightFinder-Mac
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -39,9 +37,6 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: Compress-Archive -Path "dist/Japan Flight Finder.exe" -DestinationPath "${{ matrix.artifact }}.zip"
-      - name: Zip (Mac)
-        if: runner.os == 'macOS'
-        run: ditto -c -k --keepParent "dist/Japan Flight Finder.app" "${{ matrix.artifact }}.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}

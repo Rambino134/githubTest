@@ -34,7 +34,7 @@ class Engine:
         self.join_timeout = 10
         self.checked = 0
         self.total = 0
-        self.message = "Not searching yet. Enter your trip and press Start."
+        self.message = "Not searching yet. Press Start searching to begin."
         self.last_error: str | None = None
 
     # ---- control -------------------------------------------------------

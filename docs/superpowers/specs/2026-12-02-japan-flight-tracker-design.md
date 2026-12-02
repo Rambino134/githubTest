@@ -87,3 +87,10 @@ moving, and a link to book.
 - Round trip only; default destinations HND/NRT/KIX.
 - Build for both Windows and Mac.
 - Pacing, top-20 list, notification behaviour, auto-start default on.
+
+## Update (user request, 2026-12-02)
+- Windows only (no Mac build).
+- Preset trip saved on first launch so she only presses Start: from Chicago O'Hare (ORD;
+  Midway has no Japan flights), leave May 22 – early June 2027, back by June 14, 12–16 nights
+  → 150 combinations, about an hour per round.
+- UI is a local page in her browser (not a pywebview window); see plan.
