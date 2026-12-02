@@ -111,3 +111,12 @@ def test_ping(app):
 def test_port_taken(app):
     with pytest.raises(OSError):
         make_server(app["engine"], app["store"], app["port"])
+
+
+def test_rejects_foreign_host_header(app):
+    import urllib.error
+    req = urllib.request.Request(f"http://127.0.0.1:{app['port']}/api/state", headers={"Host": "evil.example"})
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with pytest.raises(urllib.error.HTTPError) as e:
+        opener.open(req, timeout=5)
+    assert e.value.code == 403

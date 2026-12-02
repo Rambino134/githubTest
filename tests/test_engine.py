@@ -169,3 +169,39 @@ def test_no_flights_retried_once_then_recorded(store):
     assert calls.count(trips[1].key) >= 2                      # retried once, then given up
     p = store.history(sid)[0]["pass_id"]
     assert trips[1].key in store.checked_keys(p)               # recorded as checked
+
+
+def test_pause_then_start_never_runs_two_loops(store):
+    import threading
+    release = threading.Event()
+    callers = []
+
+    def slow_fetch(trip, s):
+        callers.append(threading.get_ident())
+        release.wait(2)
+        return []
+
+    eng = make_engine(store, slow_fetch, delay=(0.01, 0.01))
+    eng.join_timeout = 0.1   # a real Google request can outlast the pause wait
+    eng.apply_settings(settings())
+    eng.start()
+    wait_until(lambda: len(callers) == 1)
+    old = callers[0]
+    eng.stop()            # old loop is stuck inside a slow request
+    eng.start()
+    wait_until(lambda: len(callers) == 2)
+    release.set()
+    wait_until(lambda: len(callers) >= 6)
+    eng.stop()
+    assert callers.count(old) == 1   # the old loop never asked Google again
+
+
+def test_notify_uses_currency(store):
+    notes = []
+    eng = make_engine(store, lambda trip, s: [Offer(800, "ANA", 0, "10:00")],
+                      notify=lambda title, msg: notes.append(msg))
+    eng.apply_settings(settings(alert_price=850, currency="EUR"))
+    eng.start()
+    wait_until(lambda: len(notes) >= 1)
+    eng.stop()
+    assert "800 EUR" in notes[0] and "$" not in notes[0]

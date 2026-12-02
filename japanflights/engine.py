@@ -27,9 +27,11 @@ class Engine:
         self.delay = delay
         self.backoff = backoff
         self.today = today
-        self._stop = threading.Event()
+        self._stop = threading.Event()   # stop signal of the current loop
+        self._local = threading.local()  # each loop thread remembers its own signal
         self._thread: threading.Thread | None = None
         self._lock = threading.Lock()
+        self.join_timeout = 10
         self.checked = 0
         self.total = 0
         self.message = "Not searching yet. Enter your trip and press Start."
@@ -38,15 +40,18 @@ class Engine:
     # ---- control -------------------------------------------------------
     @property
     def is_running(self) -> bool:
-        return self._thread is not None and self._thread.is_alive()
+        return self._thread is not None and self._thread.is_alive() and not self._stop.is_set()
 
     def start(self):
         with self._lock:
             self.store.set_state("running", True)
             if self.is_running:
                 return
-            self._stop.clear()
-            self._thread = threading.Thread(target=self._run, name="searcher", daemon=True)
+            # A fresh signal: an old loop stuck in a slow request keeps its own (already set)
+            # signal and exits when the request returns, so two loops never run together.
+            self._stop = threading.Event()
+            self._thread = threading.Thread(target=self._run, args=(self._stop,), name="searcher",
+                                            daemon=True)
             self._thread.start()
 
     def stop(self, remember=True):
@@ -56,7 +61,7 @@ class Engine:
             self._stop.set()
             t = self._thread
         if t:
-            t.join(timeout=10)
+            t.join(timeout=self.join_timeout)
         self._thread = None
         self.message = "Paused. Press Start to keep searching."
 
@@ -80,13 +85,17 @@ class Engine:
                 "message": self.message, "last_error": self.last_error}
 
     # ---- loop ----------------------------------------------------------
-    def _wait(self, seconds: float) -> bool:
-        """Sleep; returns True if we were asked to stop."""
-        return self._stop.wait(seconds)
+    def _stopping(self) -> threading.Event:
+        return getattr(self._local, "stop", self._stop)
 
-    def _run(self):
+    def _wait(self, seconds: float) -> bool:
+        """Sleep; returns True if this loop was asked to stop."""
+        return self._stopping().wait(seconds)
+
+    def _run(self, stop: threading.Event):
+        self._local.stop = stop
         try:
-            while not self._stop.is_set():
+            while not stop.is_set():
                 if not self._run_pass():
                     return
         except Exception:  # never die silently
@@ -118,13 +127,15 @@ class Engine:
         todo = [t for t in trips if t.key not in done]
         i = 0
         while i < len(todo):
-            if self._stop.is_set():
+            if self._stopping().is_set():
                 return False
             trip = todo[i]
             self.message = (f"Checking {trip.origin} → {trip.destination}, "
                             f"{_fmt(trip.depart)} – {_fmt(trip.ret)}…")
             try:
                 offers = self.fetch(trip, s)
+                if self._stopping().is_set():
+                    return False  # paused or search changed while we were waiting on Google
             except NoFlights:
                 if trip.key not in retried:
                     retried.add(trip.key)
@@ -153,11 +164,12 @@ class Engine:
 
             if offers:
                 best = min(o.price for o in offers)
+                price = f"${best}" if s.currency == "USD" else f"{best} {s.currency}"
                 route = f"{trip.origin} → {trip.destination}, {_fmt(trip.depart)} – {_fmt(trip.ret)}"
                 if low is not None and best < low:
-                    self.notify("New lowest price!", f"${best} — {route}")
+                    self.notify("New lowest price!", f"{price} — {route}")
                 elif s.alert_price and best <= s.alert_price and (alerted is None or best < alerted):
-                    self.notify("Price alert", f"${best} — {route}")
+                    self.notify("Price alert", f"{price} — {route}")
                     alerted = best
                 if low is None or best < low:
                     low = best

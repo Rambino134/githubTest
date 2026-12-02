@@ -61,7 +61,17 @@ def make_server(engine, store, port: int, autostart=None) -> ThreadingHTTPServer
             self.end_headers()
             self.wfile.write(body)
 
+        def _host_ok(self) -> bool:
+            # Blocks "DNS rebinding": another website pretending to be this computer.
+            host = (self.headers.get("Host") or "").rsplit(":", 1)[0]
+            if host in ("127.0.0.1", "localhost"):
+                return True
+            self.send_error(403)
+            return False
+
         def do_GET(self):
+            if not self._host_ok():
+                return
             path = self.path.split("?")[0]
             if path == "/api/ping":
                 return self._json({"app": APP_ID})
@@ -80,6 +90,8 @@ def make_server(engine, store, port: int, autostart=None) -> ThreadingHTTPServer
             self.wfile.write(body)
 
         def do_POST(self):
+            if not self._host_ok():
+                return
             # Refuse requests from other websites (they can't read our answers, but could poke us).
             origin = self.headers.get("Origin")
             if origin and not origin.startswith(("http://127.0.0.1", "http://localhost")):
