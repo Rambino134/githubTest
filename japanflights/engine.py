@@ -7,7 +7,7 @@ import threading
 from datetime import date, datetime, timedelta
 
 from .config import SearchSettings, build_trips, validate
-from .source import SourceError, fetch_offers
+from .source import NoFlights, SourceError, fetch_offers
 from .store import Store
 
 log = logging.getLogger(__name__)
@@ -113,6 +113,7 @@ class Engine:
         low = self.store.all_time_low(sid)
         alerted = None
         fails = 0
+        retried: set[str] = set()
 
         todo = [t for t in trips if t.key not in done]
         i = 0
@@ -124,6 +125,13 @@ class Engine:
                             f"{_fmt(trip.depart)} – {_fmt(trip.ret)}…")
             try:
                 offers = self.fetch(trip, s)
+            except NoFlights:
+                if trip.key not in retried:
+                    retried.add(trip.key)
+                    if self._wait(random.uniform(*self.delay)):
+                        return False
+                    continue  # ask once more before believing it
+                offers = []
             except SourceError as e:
                 fails += 1
                 self.last_error = str(e)

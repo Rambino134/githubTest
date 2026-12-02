@@ -5,7 +5,7 @@ import pytest
 from fast_flights import FlightsNotFound
 
 from japanflights.config import SearchSettings, Trip
-from japanflights.source import Offer, SourceError, booking_url, fetch_offers
+from japanflights.source import NoFlights, Offer, SourceError, booking_url, fetch_offers
 
 TRIP = Trip("LAX", "HND", date(2027, 3, 10), date(2027, 3, 20))
 S = SearchSettings(origins=["LAX"], destinations=["HND"])
@@ -28,10 +28,11 @@ def test_maps_results():
     assert seen["q"].currency == "USD"
 
 
-def test_no_flights_is_empty():
+def test_no_flights_raises_no_flights():
     def fake_get(q):
         raise FlightsNotFound("none")
-    assert fetch_offers(TRIP, S, get=fake_get) == []
+    with pytest.raises(NoFlights):
+        fetch_offers(TRIP, S, get=fake_get)
 
 
 def test_blocked_page_is_source_error():

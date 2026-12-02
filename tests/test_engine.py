@@ -5,7 +5,7 @@ import pytest
 
 from japanflights.config import SearchSettings, build_trips
 from japanflights.engine import Engine
-from japanflights.source import Offer, SourceError
+from japanflights.source import NoFlights, Offer, SourceError
 from japanflights.store import Store
 
 TODAY = date(2026, 12, 2)
@@ -145,3 +145,27 @@ def test_past_dates_are_skipped(store):
     wait_until(lambda: len(calls) >= 1)
     eng.stop()
     assert all(t.depart >= date(2027, 3, 3) for t in calls)
+
+
+def test_no_flights_retried_once_then_recorded(store):
+    calls = []
+
+    def fetch(trip, s):
+        calls.append(trip.key)
+        if len(calls) == 1:
+            raise NoFlights("flaky")          # first answer for trip 1 is a hiccup
+        if trip.key == build_trips(settings())[1].key:
+            raise NoFlights("really none")    # trip 2 genuinely has nothing
+        return [Offer(900, "ANA", 0, "10:00")]
+
+    eng = make_engine(store, fetch)
+    eng.apply_settings(settings())
+    eng.start()
+    sid = store.current_search()[0]
+    wait_until(lambda: len(store.history(sid)) >= 1 and store.history(sid)[0]["finished"])
+    eng.stop()
+    trips = build_trips(settings())
+    assert calls[:2] == [trips[0].key, trips[0].key]          # retried
+    assert calls.count(trips[1].key) >= 2                      # retried once, then given up
+    p = store.history(sid)[0]["pass_id"]
+    assert trips[1].key in store.checked_keys(p)               # recorded as checked

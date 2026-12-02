@@ -8,10 +8,6 @@ import threading
 import webbrowser
 from logging.handlers import RotatingFileHandler
 
-if __package__ in (None, ""):  # running as a frozen app / plain script
-    sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
-    __package__ = "japanflights"
-
 from japanflights import autostart
 from japanflights.engine import Engine
 from japanflights.paths import data_dir
