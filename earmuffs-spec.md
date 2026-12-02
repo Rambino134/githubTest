@@ -80,3 +80,30 @@
 - Knit stripes, top to bottom: deep teal, chartreuse, cream, lavender-gray, raspberry (each ~0.5 in)
 - Cream sherpa rim ~0.6 in, sherpa on the ear side
 - Cream knit-covered padded band ~1.1 in wide, adjustable
+
+---
+
+## 6. Search results (December 2026)
+
+### Most likely her exact pair
+**Mudd women's/juniors striped earmuffs.** Amazon lists them as first available on **Nov 8, 2014**. The description starts with "Stripe it up…" and mentions the "striped design, faux-fur trim and knitted construction." That wording reads like Kohl's product copy. Acrylic / faux fur / plastic, one size.
+- https://www.amazon.com/Mudd-women-Junior-Earmuffs/dp/B00PE5SKV2
+- https://www.amazon.com/Mudd-women-Junior-Earmuffs/dp/B00PE5U074 (probably a second colorway)
+- Used pair, captured on Pinterest: https://www.pinterest.com/pin/mudd-womens-juniors-faux-fur-striped-ear-muffs--416020084336221649/
+- **Next step:** Open both Amazon pages, compare the photos, and note the exact title. Then use that title for saved searches on eBay, Poshmark and Mercari.
+
+### Closest lookalike: HBC Stripes Multistripe Earmuffs (Hudson's Bay)
+A cream base with the classic green / yellow / red / indigo stripes and faux fur trim. Acrylic shell, polyester fill, polyethylene headband. It's the closest in look of anything I found: a cream knit with bold stripes. Hudson's Bay closed in 2025, so resale is the most reliable place to find a pair.
+- https://www.thebay.com/hbc-stripes-multi-stripe-earmuffs/product/0600088224384
+- Poshmark (C$60, used): https://poshmark.ca/listing/HBC-STRIPES-Multistripe-Earmuffs-67e344b3580123ad7f02fabe
+- Kijiji (new, Calgary): https://www.kijiji.ca/v-women-other-clothing/calgary/hudson-s-bay-stripes-collection-earmuffs/1550961475
+- eBay "HBC stripes": https://www.ebay.com/shop/hbc-stripes?_nkw=hbc+stripes
+
+### Other similar options
+- **Pachamama knitted rainbow stripe earmuffs** (Etsy): striped knit with faux fur lining. The seller notes they run small. https://www.etsy.com/listing/1217910700/womens-knitted-rainbow-stripe-earmuffs
+- **Nirvanna Designs**: handmade wool earmuffs on adjustable bands, lined with faux fur or sherpa. Solid colors, but a good maker to ask about custom stripes. https://nirvannadesigns.com/collections/all-earmuffs
+- **Etsy "custom ear muffs"** makers, for a commissioned replica: https://www.etsy.com/market/custom_ear_muffs
+
+### Ruled out
+- Motique "Colorful Stripes" earmuffs: behind-the-head style with fur faces, not knit.
+- Collection Eighteen: only solid or cable-knit earmuffs. Its striped knit item is a beanie.
