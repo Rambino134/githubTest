@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan Flight Finder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="sun" aria-hidden="true"></div>
+  <div>
+    <h1>Japan Flight Finder</h1>
+    <p class="sub">Keeps looking for the cheapest flights to Japan, all day long.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card status-card">
+    <div class="status-row">
+      <button id="toggle" class="big">Start searching</button>
+      <div class="status-text">
+        <div id="message">Loading…</div>
+        <div class="progress"><div id="bar"></div></div>
+        <div id="progress-text" class="muted"></div>
+      </div>
+      <div class="low">
+        <div class="muted">Lowest price seen</div>
+        <div id="low" class="low-price">—</div>
+      </div>
+    </div>
+    <p class="hint">You can close this page — the search keeps going in the background.
+      To come back, click the <span class="dot"></span> red-dot icon near your clock, or open the app again.</p>
+  </section>
+
+  <section class="card" id="deals-card">
+    <h2>Cheapest flights right now</h2>
+    <div id="deals-empty" class="muted">No prices yet. They'll show up here as the search runs.</div>
+    <table id="deals" hidden>
+      <thead><tr><th>Price</th><th>Leave</th><th>Return</th><th>Nights</th><th>Route</th><th>Airline</th><th>Stops</th><th>Checked</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Is the price going up or down?</h2>
+    <p class="muted small">Each dot is the cheapest price found in one full round of searching.</p>
+    <div id="chart"><div class="muted">The chart appears once some prices are in.</div></div>
+  </section>
+
+  <section class="card" id="form-card">
+    <div class="form-head">
+      <h2>Your trip</h2>
+      <button id="edit" class="link" hidden>Change trip details</button>
+    </div>
+    <div id="summary" class="muted"></div>
+    <form id="form">
+      <label>Flying from
+        <input id="origins" placeholder="LAX" autocomplete="off">
+        <span class="small muted">The 3-letter airport code, like LAX. Several? Separate with commas: LAX, SFO</span>
+      </label>
+      <fieldset>
+        <legend>Flying to</legend>
+        <label class="check"><input type="checkbox" name="dest" value="HND" checked> Tokyo Haneda (HND)</label>
+        <label class="check"><input type="checkbox" name="dest" value="NRT" checked> Tokyo Narita (NRT)</label>
+        <label class="check"><input type="checkbox" name="dest" value="KIX" checked> Osaka Kansai (KIX)</label>
+        <label class="inline">Other airports in Japan (optional)
+          <input id="other-dest" placeholder="e.g. NGO, FUK" autocomplete="off"></label>
+      </fieldset>
+      <div class="grid">
+        <label>Earliest day to leave <input type="date" id="earliest"></label>
+        <label>Latest day to come back <input type="date" id="latest"></label>
+        <label>Shortest trip (nights) <input type="number" id="min-n" min="1" max="60" value="7"></label>
+        <label>Longest trip (nights) <input type="number" id="max-n" min="1" max="60" value="14"></label>
+        <label>Travellers <input type="number" id="adults" min="1" max="9" value="1"></label>
+        <label>Currency
+          <select id="currency"><option>USD</option><option>CAD</option><option>EUR</option><option>GBP</option><option>AUD</option><option>MXN</option></select></label>
+        <label>Alert me below (optional) <input type="number" id="alert" min="0" placeholder="e.g. 900"></label>
+        <label>Cabin
+          <select id="cabin"><option value="economy">Economy</option><option value="premium-economy">Premium economy</option><option value="business">Business</option></select></label>
+      </div>
+      <p id="estimate" class="muted"></p>
+      <ul id="problems" class="problems" hidden></ul>
+      <div class="actions">
+        <button type="submit" class="big">Save trip</button>
+        <button type="button" id="cancel" class="link" hidden>Cancel</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card small-card">
+    <label class="check"><input type="checkbox" id="autostart"> Start automatically when my computer turns on</label>
+  </section>
+</main>
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
