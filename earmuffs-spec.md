@@ -128,3 +128,18 @@ A cream base with the classic green / yellow / red / indigo stripes and faux fur
 | Nirvanna Designs earmuffs | Page live, sold out |
 | Amazon Mudd listings (B00PE5SKV2 / B00PE5U074) | Couldn't check: Amazon blocks automated checks. Very likely unavailable (a 2014 listing). |
 | Etsy Pachamama listing | Couldn't check: Etsy blocks automated checks |
+
+---
+
+## 8. Live listings (verified for sale Dec 3, 2026)
+
+![Live listings](images/live-listings-2026-12-03.jpg)
+
+| # | Listing | Price | How close? |
+|---|---|---|---|
+| 2 | [NWT CC Striped Knit Faux Fur Earmuffs, Multi](https://poshmark.com/listing/NWT-CC-Striped-Knit-Faux-Fur-Earmuffs-Multi-Adjustable-Winter-Ear-Warmers-6af5bca418db02c8b5947746) | $22 | **Closest available.** Cream faux-fur rim and striped knit cup faces. Different stripe colors, and the band is striped too. |
+| 3 | [NWT CC Striped Knit Faux Fur Earmuffs, Beige](https://poshmark.com/listing/NWT-CC-Striped-Knit-Faux-Fur-Earmuffs-Beige-Adjustable-Winter-Ear-Warmers-6af5b7022fc9f8c9411e3496) | $22 | Same construction as #2, in beige and cream only |
+| 1 | [Colorful Striped Earmuffs by Mudd](https://poshmark.com/listing/Colorful-Striped-Earmuffs-by-Mudd-69779024a9a4486ab6abba93) | $10 | Mudd, but a different style: striped band, dark cups. **Not her pair.** |
+| 4 | [CC Pink/Cream Striped Knit Faux Fur](https://poshmark.com/listing/CC-Pink-Cream-Striped-Knit-Faux-Fur-Winter-Earmuffs-NWT-6b062ea419212503e47fd820) | $22 | Only the band is striped; the cups are pink fur |
+| 5 | [Pastel Striped Earmuffs, Blue Fur](https://poshmark.com/listing/Pastel-Striped-Earmuffs-with-Soft-Blue-Fur-67d85726c4b73a00db48d4a4) | $15 | Not close |
+| 6 | [No Boundaries Green Striped Set](https://poshmark.com/listing/No-Boundaries-Green-Striped-Beanie-and-Faux-Fur-Earmuffs-Set-6ac75999221dcb9f1b875b0f) | $12 | Not close (only the beanie is striped) |
