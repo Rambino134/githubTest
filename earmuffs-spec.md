@@ -107,3 +107,24 @@ A cream base with the classic green / yellow / red / indigo stripes and faux fur
 ### Ruled out
 - Motique "Colorful Stripes" earmuffs: behind-the-head style with fur faces, not knit.
 - Collection Eighteen: only solid or cable-knit earmuffs. Its striped knit item is a beanie.
+
+---
+
+## 7. Confirmed match and link status (checked Dec 3, 2026)
+
+![Mudd juniors striped earmuffs](images/mudd-striped-earmuffs-match.jpg)
+
+**This is the product: Mudd Women's Juniors Faux Fur Striped Ear Muffs.** The photo comes from a Poshmark listing saved on Pinterest (originally $20, now sold). It has a cream knit band and round cups with knit stripes. Read from the other side, the stripes go dark teal, chartreuse, cream, gray, berry/burgundy, the same order as hers. The rim is cream faux fur, which looks like sherpa once it's been worn for years.
+
+**Exact search phrase to use everywhere: `Mudd Women's Juniors Faux Fur Striped Ear Muffs`**
+
+| Link | Status |
+|---|---|
+| Pinterest pin (photo source) https://www.pinterest.com/pin/416020084336221649/ | Pin is live. The listing it links to is sold. |
+| Poshmark Mudd Multicolor Earmuffs | Sold (404) |
+| Poshmark.ca HBC Stripes earmuffs | Gone (404) |
+| Kijiji HBC Stripes earmuffs | Gone (page not found) |
+| thebay.com HBC listing | Site closed |
+| Nirvanna Designs earmuffs | Page live, sold out |
+| Amazon Mudd listings (B00PE5SKV2 / B00PE5U074) | Couldn't check: Amazon blocks automated checks. Very likely unavailable (a 2014 listing). |
+| Etsy Pachamama listing | Couldn't check: Etsy blocks automated checks |
