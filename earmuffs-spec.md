@@ -143,3 +143,16 @@ A cream base with the classic green / yellow / red / indigo stripes and faux fur
 | 4 | [CC Pink/Cream Striped Knit Faux Fur](https://poshmark.com/listing/CC-Pink-Cream-Striped-Knit-Faux-Fur-Winter-Earmuffs-NWT-6b062ea419212503e47fd820) | $22 | Only the band is striped; the cups are pink fur |
 | 5 | [Pastel Striped Earmuffs, Blue Fur](https://poshmark.com/listing/Pastel-Striped-Earmuffs-with-Soft-Blue-Fur-67d85726c4b73a00db48d4a4) | $15 | Not close |
 | 6 | [No Boundaries Green Striped Set](https://poshmark.com/listing/No-Boundaries-Green-Striped-Beanie-and-Faux-Fur-Earmuffs-Set-6ac75999221dcb9f1b875b0f) | $12 | Not close (only the beanie is striped) |
+
+---
+
+## 9. Exact colorway (required, no substitutes)
+
+The model **and** the color have to match. Mudd probably made this model in other stripe colors, and none of those count.
+
+Stripe sequence on the knit circle (read either direction):
+**chartreuse / lime-olive → dark teal / forest green → burgundy / berry → medium gray → cream → chartreuse**
+
+- Headband: solid cream knit
+- Fur ring: cream / white
+- Reject: any blue, orange, brown, tan, black, navy, bright pink, purple, yellow, rainbow or pastel stripes; brown fur; a striped or colored band.
