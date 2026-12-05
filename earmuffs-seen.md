@@ -14,3 +14,5 @@ The scheduled search reads this file so it doesn't report the same listing twice
 Dec 3, 2026: checked 49 Poshmark earmuff listings from 20 searches by photo. No exact match.
 
 Dec 3, 2026, second search: 44 Poshmark searches (US and Canada) returned 1,144 listings, 690 of them earmuffs. Checked 413 by photo (365 general plus 48 titled girls/kids/juniors). No exact model or colorway. Nearest misses: "Bundle of 2 SO Kids Stripe Knit Ear Muffs" (blue, brown, white and pink stripes, wrong colors) and "Colorful Striped Earmuffs by Mudd" (striped band, dark cups, wrong style). Mercari and eBay web searches found no exact match.
+
+Dec 5, 2026, third search: 54 Poshmark searches (US and Canada) returned 1,558 listings, 1,135 of them earmuffs. Checked all 475 new since Dec 3 by photo. No exact model or colorway. The scheduled run at 12:05 UTC also checked 522 Poshmark photos and found no match.
