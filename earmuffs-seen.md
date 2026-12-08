@@ -18,3 +18,15 @@ Dec 3, 2026, second search: 44 Poshmark searches (US and Canada) returned 1,144 
 Dec 5, 2026, third search: 54 Poshmark searches (US and Canada) returned 1,558 listings, 1,135 of them earmuffs. Checked all 475 new since Dec 3 by photo. No exact model or colorway. The scheduled run at 12:05 UTC also checked 522 Poshmark photos and found no match.
 
 Dec 7, 2026, fourth search: 54 Poshmark searches (US and Canada) returned 1,550 listings, 1,132 of them earmuffs. Checked all 214 new since Dec 5 by photo. No exact model or colorway. Nearest miss: "Hudson's Bay Company HBC Stripes Winter Earmuffs NWT" (navy, red, yellow and green, wrong colors). The scheduled run at 12:05 UTC today checked 167 listings plus web searches and found no match.
+
+## Past sellers of the exact pair (all sold; found Dec 8, 2026)
+
+![Reference vs. past sold listings](images/exact-match-past-sellers.jpg)
+
+| Seller | Listing | Sold | Seller last active |
+|---|---|---|---|
+| moneymom | https://poshmark.com/listing/Womens-white-ear-muffs-Stripped-outer-ear-MUDD-61a25e5da4de418bc1047071 ("Women's white ear muffs. Stripped outer ear. MUDD.") | listed Nov 2021, sold | Dec 2025 (no items for sale now) |
+| allanamaria | https://poshmark.com/listing/Womens-Mudd-Earmuffs-5e28cedd2eb33fbd4930bac6 (new with tags) | listed Jan 2020, sold | Apr 2020 (inactive) |
+| unknown (Pinterest pin, $20) | https://posh.mk/aHsaN4MMucb | sold | unknown |
+
+Correction: "Mudd Multicolor Earmuffs" (seller shelby_jill) is a different, black pair, not this one.
