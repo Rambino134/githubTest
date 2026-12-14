@@ -35,3 +35,18 @@ Dec 8, 2026: Ramiro commented on mtc805's listing. mtc805 replied the same day: 
 New lead: moneymom (last active Dec 2025) asked "New? Used??" on that listing on Oct 4, 2022, just before it sold, so she may be the buyer.
 
 Dec 14, 2026, fifth search: 56 Poshmark searches returned 1,633 listings, 1,187 of them earmuffs. Checked all 320 new since Dec 7 by photo. No exact model or colorway. The scheduled run at 18:05 UTC today checked 825 listings and found no match.
+
+## Closest lookalikes, wrong colors (checked Dec 14, 2026)
+
+![Closest lookalikes](images/closest-lookalikes-2026-12-14.jpg)
+
+| # | Listing | Price | Status | Why it's close / why not |
+|---|---|---|---|---|
+| 1 | [Mudd Brown Faux Fur Ear Muffs with Striped Accents](https://poshmark.com/listing/Mudd-Brown-Faux-Fur-Ear-Muffs-with-Striped-Accents-6b0c83368091efdba548ad69) | $10 | for sale | Probably the same Mudd model in another colorway: brown band and brown fur |
+| 3 | [kate spade Striped Knit Earmuffs White Green](https://poshmark.com/listing/kate-spade-Striped-Knit-Earmuffs-White-Green-6af0b388946da2ec43a83ab9) | $40 | for sale | Same look (cream knit band, cream fur); blue, green and orange stripes |
+| 8 | [C.C Striped Knit Faux Fur Earmuffs, Beige](https://poshmark.com/listing/NWT-CC-Striped-Knit-Faux-Fur-Earmuffs-Beige-Adjustable-Winter-Ear-Warmers-6af5b7022fc9f8c9411e3496) | $22 | for sale | Cream fur and striped cups; beige stripes; striped band |
+| 5 | [Urbanology Striped Knit Multicolor](https://poshmark.com/listing/Urbanology-Striped-Knit-Ear-faux-fur-multicolor-ear-Muffs-one-size-fits-most-6ac5e0b551d13a859caf2e47) | $22 | for sale | Striped knit cups; dark band, no cream fur |
+| 4 | [HBC Stripes Winter Earmuffs NWT](https://poshmark.com/listing/Hudsons-Bay-Company-HBC-Stripes-Winter-Earmuffs-NWT-6b162d734941b55f16509e4f) | $85 | for sale | Striped knit and cream fur; navy, red, yellow and green |
+| 6 | [Bundle of 2 SO Kids Stripe Knit Ear Muffs](https://poshmark.com/listing/Bundle-of-2-SO-Kids-Stripe-Knit-Ear-Muffs-in-Blue-Brown-White-and-Pink-6ab038b528951fdeb3b3528f) | $8 | for sale | Kids' size; different stripes |
+| 7 | [Colorful Striped Earmuffs by Mudd](https://poshmark.com/listing/Colorful-Striped-Earmuffs-by-Mudd-69779024a9a4486ab6abba93) | $10 | for sale | Mudd, but a different style (striped band, dark cups) |
+| 2 | C.C Striped Knit Faux Fur Earmuffs, Multi | $22 | sold | — |
