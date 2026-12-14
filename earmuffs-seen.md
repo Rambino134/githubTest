@@ -25,8 +25,13 @@ Dec 7, 2026, fourth search: 54 Poshmark searches (US and Canada) returned 1,550 
 
 | Seller | Listing | Sold | Seller last active |
 |---|---|---|---|
-| moneymom | https://poshmark.com/listing/Womens-white-ear-muffs-Stripped-outer-ear-MUDD-61a25e5da4de418bc1047071 ("Women's white ear muffs. Stripped outer ear. MUDD.") | listed Nov 2021, sold | Dec 2025 (no items for sale now) |
+| mtc805 (seller; I had wrongly listed moneymom) | https://poshmark.com/listing/Womens-white-ear-muffs-Stripped-outer-ear-MUDD-61a25e5da4de418bc1047071 ("Women's white ear muffs. Stripped outer ear. MUDD.") | listed Nov 2021, sold after Oct 2022 | replied Dec 8, 2026 |
 | allanamaria | https://poshmark.com/listing/Womens-Mudd-Earmuffs-5e28cedd2eb33fbd4930bac6 (new with tags) | listed Jan 2020, sold | Apr 2020 (inactive) |
 | unknown (Pinterest pin, $20) | https://posh.mk/aHsaN4MMucb | sold | unknown |
 
 Correction: "Mudd Multicolor Earmuffs" (seller shelby_jill) is a different, black pair, not this one.
+
+Dec 8, 2026: Ramiro commented on mtc805's listing. mtc805 replied the same day: "I did see some that are sort of similar. If you search striped earmuffs. The band is C.C." So mtc805 has no second pair; the C.C pair is a known lookalike in the wrong colors.
+New lead: moneymom (last active Dec 2025) asked "New? Used??" on that listing on Oct 4, 2022, just before it sold, so she may be the buyer.
+
+Dec 14, 2026, fifth search: 56 Poshmark searches returned 1,633 listings, 1,187 of them earmuffs. Checked all 320 new since Dec 7 by photo. No exact model or colorway. The scheduled run at 18:05 UTC today checked 825 listings and found no match.
