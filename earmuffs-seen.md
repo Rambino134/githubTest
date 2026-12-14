@@ -28,6 +28,7 @@ Dec 7, 2026, fourth search: 54 Poshmark searches (US and Canada) returned 1,550 
 | mtc805 (seller; I had wrongly listed moneymom) | https://poshmark.com/listing/Womens-white-ear-muffs-Stripped-outer-ear-MUDD-61a25e5da4de418bc1047071 ("Women's white ear muffs. Stripped outer ear. MUDD.") | listed Nov 2021, sold after Oct 2022 | replied Dec 8, 2026 |
 | allanamaria | https://poshmark.com/listing/Womens-Mudd-Earmuffs-5e28cedd2eb33fbd4930bac6 (new with tags) | listed Jan 2020, sold | Apr 2020 (inactive) |
 | unknown (Pinterest pin, $20) | https://posh.mk/aHsaN4MMucb | sold | unknown |
+| delmy515 (found Dec 14, 2026) | https://poshmark.com/listing/Mudd-ear-muffs-ear-protection-6227d225ac97025624ab5c7a ("Mudd ear muffs ear protection", $10, "used in excellent condition. very soft") | listed Mar 2022, sold Nov 25, 2023 | unknown |
 
 Correction: "Mudd Multicolor Earmuffs" (seller shelby_jill) is a different, black pair, not this one.
 
@@ -36,13 +37,20 @@ New lead: moneymom (last active Dec 2025) asked "New? Used??" on that listing on
 
 Dec 14, 2026, fifth search: 56 Poshmark searches returned 1,633 listings, 1,187 of them earmuffs. Checked all 320 new since Dec 7 by photo. No exact model or colorway. The scheduled run at 18:05 UTC today checked 825 listings and found no match.
 
+Dec 14, 2026, deep search (method upgrade): Poshmark search pages show only 48 results, so every earlier round saw page 1 only. This round read every page (`&max_id=2,3,...`) of 25 queries on poshmark.com and poshmark.ca: 16,526 listings, 8,654 earmuffs, 7,095 never seen before. I checked the 1,876 likeliest by photo (titles with strip/mudd/multi/kohl/white/cream/ivory plus generic titles; bulk packs and sets dropped). None was the exact colorway for sale. Closest: "Kohls Colorful Striped Earmuffs" (rainbow stripes on black) and "Y2K SO Earmuffs" (teal/yellow/navy): same Kohl's-era knit style, wrong colors.
+Also paged through the Mudd brand accessories page (1,227 listings, for sale and sold). Found a 4th exact pair, sold: delmy515's "Mudd ear muffs ear protection" (vague title, which is why title searches missed it). Its photos show the labels: woven "Mudd" tag and care tag "FAUX FUR / Made in China / RN#17541". See images/exact-match-delmy515-2022.jpg.
+Other Mudd colorways of the same model confirmed: solid cream cups with no stripes ("Cozy Ear Muffs MUDD", sold 2018) and the brown one below. Sold-listing sweep of 64 striped/Mudd titles: nothing else new.
+Web search ("RN 17541", Mudd striped earmuffs on eBay/Mercari/Depop) found nothing beyond Poshmark/Pinterest.
+The brown Mudd pair (lookalike #1) sold on Dec 14, 2026 at 15:03 PT.
+The scheduled search now paginates and checks the Mudd brand page.
+
 ## Closest lookalikes, wrong colors (checked Dec 14, 2026)
 
 ![Closest lookalikes](images/closest-lookalikes-2026-12-14.jpg)
 
 | # | Listing | Price | Status | Why it's close / why not |
 |---|---|---|---|---|
-| 1 | [Mudd Brown Faux Fur Ear Muffs with Striped Accents](https://poshmark.com/listing/Mudd-Brown-Faux-Fur-Ear-Muffs-with-Striped-Accents-6b0c83368091efdba548ad69) | $10 | for sale | Probably the same Mudd model in another colorway: brown band and brown fur |
+| 1 | [Mudd Brown Faux Fur Ear Muffs with Striped Accents](https://poshmark.com/listing/Mudd-Brown-Faux-Fur-Ear-Muffs-with-Striped-Accents-6b0c83368091efdba548ad69) | $10 | SOLD Dec 14, 2026 | Probably the same Mudd model in another colorway: brown band and brown fur |
 | 3 | [kate spade Striped Knit Earmuffs White Green](https://poshmark.com/listing/kate-spade-Striped-Knit-Earmuffs-White-Green-6af0b388946da2ec43a83ab9) | $40 | for sale | Same look (cream knit band, cream fur); blue, green and orange stripes |
 | 8 | [C.C Striped Knit Faux Fur Earmuffs, Beige](https://poshmark.com/listing/NWT-CC-Striped-Knit-Faux-Fur-Earmuffs-Beige-Adjustable-Winter-Ear-Warmers-6af5b7022fc9f8c9411e3496) | $22 | for sale | Cream fur and striped cups; beige stripes; striped band |
 | 5 | [Urbanology Striped Knit Multicolor](https://poshmark.com/listing/Urbanology-Striped-Knit-Ear-faux-fur-multicolor-ear-Muffs-one-size-fits-most-6ac5e0b551d13a859caf2e47) | $22 | for sale | Striped knit cups; dark band, no cream fur |

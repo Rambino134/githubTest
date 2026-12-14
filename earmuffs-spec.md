@@ -27,6 +27,12 @@
 - **Knit:** Machine-knit stockinette, medium gauge (roughly 6–8 stitches per inch), probably acrylic. The stripes are knit in, not printed.
 - **Rim:** A cream sherpa / berber faux-shearling border about 0.5–0.75 in wide. It wraps around the whole edge like piping. The pile is curly and nubby, like lamb's wool. The inner (ear-side) face is very likely the same sherpa.
 
+## 2b. Labels (seen on a sold 2022 listing, Dec 14, 2026)
+- Woven **Mudd** brand tag (logo with heart/peace/flower icons) sewn on the inside of the headband.
+- White care tag: "FAUX FUR / HAND WASH COLD / ONLY NON-CHLORINE BLEACH WHEN NEEDED / DRY FLAT / DO NOT IRON / Made in China / **RN#17541**".
+- Same model was also sold in other colorways: solid cream cups with no stripes, and brown band with brown fur and black/cream/brown stripes. Those don't count.
+- Photo: images/exact-match-delmy515-2022.jpg
+
 ## 3. Stripe sequence (top to bottom, as worn)
 
 | # | Color name | Description | Photo-measured hex* | Estimated true color* |
