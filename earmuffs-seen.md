@@ -44,6 +44,8 @@ Web search ("RN 17541", Mudd striped earmuffs on eBay/Mercari/Depop) found nothi
 The brown Mudd pair (lookalike #1) sold on Dec 14, 2026 at 15:03 PT.
 The scheduled search now paginates and checks the Mudd brand page.
 
+Dec 15, 2026, sixth search: scheduled run at 18:05 UTC checked 8,383 listings (page-by-page method) and found no match. Two quick checks later in the day (1,669 and 2,052 listings, main searches pages 1-3 on poshmark.com and .ca plus the Mudd brand page) turned up 82 earmuff listings posted since the Dec 14 deep search. All plausible ones checked by photo (white/cream/striped/knit titles, Hudson's Bay kids pair, No Boundaries striped set). No exact model or colorway. mtc805's listing: no new comments, no reply from moneymom (she hasn't been tagged yet). delmy515's listing: no comments yet.
+
 ## Closest lookalikes, wrong colors (checked Dec 14, 2026)
 
 ![Closest lookalikes](images/closest-lookalikes-2026-12-14.jpg)
