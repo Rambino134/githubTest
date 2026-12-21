@@ -52,6 +52,8 @@ Dec 18, 2026, eighth search: scheduled run at 06:05 UTC found no match. My own c
 
 Dec 19, 2026, ninth search: scheduled run at 00:05 UTC checked 15,172 listings (photos of 244), no match. My own check (3,443 listings, main searches pages 1-6 on poshmark.com and .ca plus the Mudd brand page) found 48 plausible new earmuff listings since Dec 18; checked all by photo. No exact model or colorway. No new comments on mtc805's or delmy515's listings.
 
+Dec 21, 2026, tenth search: scheduled run at 12:05 UTC found 13,790 listings (7,006 earmuffs), checked about 2,000 by photo, no match. My own check (4,269 listings, main searches pages 1-8 on poshmark.com and .ca plus the Mudd brand page) found 103 plausible new earmuff listings since Dec 19; checked all by photo. No exact model or colorway. No new comments on mtc805's or delmy515's listings.
+
 ## Closest lookalikes, wrong colors (checked Dec 14, 2026)
 
 ![Closest lookalikes](images/closest-lookalikes-2026-12-14.jpg)
