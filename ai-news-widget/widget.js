@@ -1,9 +1,11 @@
 // The newest AI model releases, breakthroughs and leaks, from Hacker News, TestingCatalog and gen-ai.news, sorted by Claude.
 // A switch turns between MINE (new models, art and video models, cool tech, leaks) and all of the strongest news.
 const M = Modifier, { Normal, SemiBold, Bold } = FontWeight, mid = Alignment.CenterVertically;
-const K = { ground: ColorProvider("#045A7E", "#003A54"), ink: ColorProvider("#FFFFFF", "#FFFFFF"), soft: ColorProvider("#C8DBE3", "#B8C8CF"), box: ColorProvider("#014867", "#012A3E"), accent: ColorProvider("#FED48C", "#FED48C"), onAccent: ColorProvider("#003A54", "#003A54"), mate2: ColorProvider("#99EBAA", "#99EBAA"), mate: ColorProvider("#FFBFDC", "#FFBFDC"), lilac: ColorProvider("#DCCFFF", "#DCCFFF"), sky: ColorProvider("#A8ECF7", "#A8ECF7") };
+const duo = (day, night) => ColorProvider(day, night);
+const K = { ground: duo("#F6F7F9", "#14161B"), ink: duo("#14171F", "#F4F5F7"), soft: duo("#565D6C", "#A9AFBC"), box: duo("#E1E5EC", "#282C35"), line: duo("#D9DDE5", "#2E323C"), accent: duo("#2457D6", "#8FB4FF"), onAccent: duo("#FFFFFF", "#0E1A33") };
 const say = (text, size, weight, color, m = M, more) => Text(String(text), m, { fontSize: size, fontWeight: weight, color, letterSpacing: 0, maxLines: 1, overflow: TextOverflow.Ellipsis, ...(more?.maxLines > 1 && size < 20 ? { lineHeight: size * 1.3 } : {}), ...more });
-const plate = (K, word, value, m = M, size = 34) => Column(m.background(K.accent, RoundedCornerShape(16)).padding(14), { verticalArrangement: Arrangement.SpaceBetween }, say(word, 15, FontWeight.SemiBold, K.onAccent), say(value, size, FontWeight.Bold, K.onAccent, M.padding({ top: 4 })));   // m: its width and height
+
+const tag = (text, ink, ground, m = M) => say(text, 13, SemiBold, ink, m.background(ground, RoundedCornerShape(6)).padding({ horizontal: 8, vertical: 3 }));
 
 // WHERE IT COMES FROM: links posted to Hacker News in the last 3 days that name AI or a model, and the posts of TestingCatalog (leaks) and gen-ai.news (art and video).
 const SPAN = 3 * 86400000, WEEK = 7 * 86400000, BATCH = 60;
@@ -60,7 +62,10 @@ const pick = (all, marks, now) => {
   }
   return kept.reverse().slice(0, 40).map(({ words, ...s }) => s);
 };
-const TONES = { Release: K.accent, Breakthrough: K.mate2, Leak: K.mate, "Art + video": K.lilac, "Cool tech": K.sky };
+const TONES = {   // the tag of each kind: its words and its ground
+  Release: [duo("#1D47B0", "#A9C5FF"), duo("#DCE6FF", "#1E2F55")], "Art + video": [duo("#6A2FB5", "#D3B8FF"), duo("#EEE3FF", "#392757")], Leak: [duo("#8A4300", "#FFC58A"), duo("#FFE8CF", "#4A2F14")],
+  Breakthrough: [duo("#0B6140", "#8FE0B8"), duo("#D6F3E4", "#173F2E")], "Cool tech": [duo("#0A5C70", "#8EDDF0"), duo("#D5F0F7", "#153E49")],
+};
 const ageOf = (at, now) => { const m = Math.max(1, Math.floor((now - at) / 60000)); return m < 60 ? m + "m" : m < 2880 ? Math.floor(m / 60) + "h" : Math.floor(m / 1440) + "d"; };
 
 widget = {
@@ -81,66 +86,58 @@ widget = {
   timeline(ctx) { return [1, 2, 3, 4].map(n => ({ at: ctx.now + n * 30 * 60000, state: {} })); },   // the ages move on between loads
   actions: { show(ctx, a) { ctx.state.mine = a.value; } },
   render(ctx) {
-    const W = ctx.width, H = ctx.height, E = W < 150 || H < 130 ? 16 : 20, F = ctx.fontScale, mine = ctx.state.mine, all = ctx.state.stories.filter(s => (mine ? MINE : ALL).includes(s.kind)), top = all[0];
-    const wide = W >= 250, large = ctx.size === "large" && W >= 320, small = ctx.size === "small", flat = wide && H < 160, side = 96 * Math.min(F, 1.3), far = W >= 320;
-    const age = top ? ageOf(top.at, ctx.now) : "AI", word = top ? "Newest" : "News";
+    const W = ctx.width, H = ctx.height, E = W < 150 || H < 130 ? 16 : 20, F = ctx.fontScale, mine = ctx.state.mine, all = ctx.state.stories.filter(s => (mine ? MINE : ALL).includes(s.kind));
+    const wide = W >= 250, small = ctx.size === "small", flat = wide && H < 160;
+    const linesOf = (title, size, w, letter = 0.53) => title.split(" ").reduce(([n, x], word) => { const c = (word.length + 1) * size * letter * F; return x && x + c - size * letter * F > w ? [n + 1, c] : [n, x + c]; }, [1, 0])[0];
 
-    // THE SWITCH: 1 control. The gold half is what shows.
-    const half = (text, on) => Box((on ? M.weight(1).fillMaxHeight().background(K.accent, CircleShape) : M.weight(1).fillMaxHeight()), { contentAlignment: Alignment.Center }, say(text, 13, SemiBold, on ? K.onAccent : K.ink));
-    const flip = (m, high = 36) => Row(m.height(high).clip(CircleShape).background(K.box, CircleShape).toggleable(mine, action("show"), { role: Role.Switch }), half("My AI", mine), half("All AI", !mine));
+    // THE SWITCH: 1 control, side by side or, in the rail of a wide cell, one over the other. The blue half is what shows.
+    const half = (text, on, m) => Box(on ? m.background(K.accent, RoundedCornerShape(10)) : m, { contentAlignment: Alignment.Center }, say(text, 13, SemiBold, on ? K.onAccent : K.ink));
+    const track = m => m.background(K.box, RoundedCornerShape(12)).toggleable(mine, action("show"), { role: Role.Switch }).padding(2);
+    const flip = m => Row(track(m), half("My AI", mine, M.weight(1).fillMaxHeight()), half("All AI", !mine, M.weight(1).fillMaxHeight()));
+    const stack = m => Column(track(m), half("My AI", mine, M.weight(1).fillMaxWidth()), half("All AI", !mine, M.weight(1).fillMaxWidth()));
     const star = FilledIconButton(M.size(40), { onClick: action("show", { value: !mine }), colors: IconButtonDefaults.filledIconButtonColors({ containerColor: mine ? K.accent : K.box, contentColor: mine ? K.onAccent : K.ink }) }, Icon(mine ? "starFilled" : "star", M.size(20), { contentDescription: mine ? "My AI, on" : "My AI, off" }));
-    // THE PLATE: how new the newest story is. A sign beside the words, or a strip over them.
-    const strip = Row(M.fillMaxWidth().heightIn({ min: 40 }).background(K.accent, RoundedCornerShape(16)).padding({ horizontal: 12, vertical: 4 }), { verticalAlignment: mid },
-      say(W < 150 * F ? "New" : word, 13, SemiBold, K.onAccent, M.weight(1)), say(age, 20, Bold, K.onAccent));
+    const head = m => say("AI news", 17, Bold, K.ink, m);
 
-    const meta = (s, showAge, size, room, brief) => {
-      if (brief && s.kind === "Release") return say((showAge ? ageOf(s.at, ctx.now) + " · " : "") + s.source, size, Normal, K.soft);   // under the first story, only a breakthrough or a leak is marked
-      const old = showAge ? " · " + ageOf(s.at, ctx.now) : "", from = " · " + s.source, held = text => text.length * 0.6 * size * F <= room;
-      return Row({ verticalAlignment: mid }, say(s.kind, size, SemiBold, TONES[s.kind]), held(s.kind + old) && old ? say(old, size, Normal, K.soft) : null, held(s.kind + old + from) ? say(from, size, Normal, K.soft) : null);
+    // A STORY: its tag, where it comes from and its age on 1 line, the headline under it.
+    const TAG = 22 * F, LINE = 16.9 * F;
+    const facts = (s, w, isTag) => {
+      const [ink, ground] = TONES[s.kind], age = ageOf(s.at, ctx.now), long = text => text.length * 7.6 * F, left = w - long(s.kind) - (isTag ? 16 : 0) - long(age) - 8;
+      return Row(M.fillMaxWidth(), { verticalAlignment: mid }, isTag ? tag(s.kind, ink, ground) : say(s.kind, 13, SemiBold, ink),
+        left >= long(s.source) + 8 ? say(s.source, 13, Normal, K.soft, M.padding({ start: 8 })) : null, Spacer(M.weight(1)), left >= 0 ? say(age, 13, Normal, K.soft) : null);
     };
-    const linesOf = (title, size, w, letter = 0.56) => title.split(" ").reduce(([n, x], word) => { const c = (word.length + 1) * size * letter * F; return x && x + c > w ? [n + 1, c] : [n, x + c]; }, [1, 0])[0];
-    // As many rows as show the first titles whole, with 2 lines at least for those further down. A small cell holds 1, as large as it fits.
-    const list = (rows, room, most, m, first, w, base) => {
-      const high = (n, size) => (Math.max(2, ...rows.slice(0, n).map(s => linesOf(s.title, size, w - (far ? 46 * F : 0)))) + 1) * size * 1.3 * F + (large ? 16 : 8);
-      const rowsAt = size => { let k = small ? 1 : Math.min(most, rows.length); while (k > 1 && k * high(k, size) > room) k--; return k; };
-      const type = base === 15 && rowsAt(15) >= Math.min(2, rows.length) ? 15 : 13, k = rowsAt(type);
-      return LazyColumn(m, itemsIndexed(rows, { key: (i, s) => s.id }, (i, s) => {
-        const size = small && linesOf(s.title, 17, w) * 22.1 * F + 15 * 1.3 * F + 12 <= room ? 17 : type;
-        if (small && size === 13 && (linesOf(s.title, 13, w) + 1) * 16.9 * F + 12 > room) {   // the smallest cell: narrow letters, and the longest headlines go without their second line
-          const held = (linesOf(s.title, 13, w, 0.46) + 1) * 15.2 * F + 4 <= room;
-          return Column(M.fillMaxWidth().fillParentMaxHeight(1).clickable(openUrl(s.url)), { verticalArrangement: Arrangement.spacedBy(3, Alignment.Bottom) },
-            say(s.title, 13, SemiBold, K.ink, M, { maxLines: 8, lineHeight: 15, fontFamily: FontFamily.Condensed }), held ? meta(s, true, 13, w, false) : null);
-        }
-        return Column(M.fillMaxWidth().fillParentMaxHeight(1 / k).padding({ top: small ? 8 : 0 }).clickable(openUrl(s.url)), { verticalArrangement: Arrangement.spacedBy(4, small ? Alignment.Bottom : Alignment.CenterVertically) },
-          Row(M.fillMaxWidth(), { horizontalArrangement: Arrangement.spacedBy(12) }, say(s.title, size, SemiBold, K.ink, M.weight(1), { maxLines: k === 1 && i === 0 ? 8 : Math.max(1, Math.floor((room / k - Math.min(size, 15) * 1.3 * F - (small ? 12 : 6)) / (size * 1.3 * F))) }),
-            far ? say(ageOf(s.at, ctx.now), size, SemiBold, K.ink, M.width(34 * F), { textAlign: TextAlign.End }) : null), meta(s, !far && !(first && i === 0), Math.min(size, 15), w, far && !first));
-      }));
+    // 1 story in the room: the largest form that shows its headline whole.
+    const FORMS = [[17, true], [15, true], [13, true], [13, false], [13, false, true], [13, null, true]];
+    const alone = (s, room, w) => {
+      const [size, isTag, narrow] = FORMS.find(([size, isTag, narrow]) => linesOf(s.title, size, w, narrow ? 0.46 : 0.53) * size * (narrow ? 1.17 : 1.3) * F + (isTag === null ? 0 : (isTag ? TAG : LINE) + 6) <= room) ?? FORMS[5];
+      return [isTag === null ? null : facts(s, w, isTag), say(s.title, size, SemiBold, K.ink, M, { maxLines: 8, ...(narrow ? { lineHeight: 15.2, fontFamily: FontFamily.Condensed } : {}) })];
+    };
+    // As many rows as show the first headlines whole, with 2 lines at least for those further down.
+    const list = (m, room, w, aim) => {
+      const rowsAt = size => { let k = Math.min(9, all.length); while (k > 1 && k * (Math.max(2, ...all.slice(0, k).map(s => linesOf(s.title, size, w))) * size * 1.3 * F + TAG + 13) > room) k--; return k; };
+      const size = rowsAt(15) >= Math.min(aim, all.length) ? 15 : 13, k = aim === 1 ? 1 : rowsAt(size), lines = Math.max(1, Math.floor((room / k - TAG - 10) / (size * 1.3 * F)));
+      return LazyColumn(m, itemsIndexed(all, { key: (i, s) => s.id }, (i, s) => Column(M.fillMaxWidth().fillParentMaxHeight(1 / k).clickable(openUrl(s.url)),
+        k > 1 && i ? HorizontalDivider({ color: K.line }) : null,
+        Column(M.weight(1).fillMaxWidth(), { verticalArrangement: Arrangement.spacedBy(k > 1 ? 4 : 6, small ? Alignment.Bottom : Alignment.CenterVertically) },
+          k > 1 ? [facts(s, w, true), say(s.title, size, SemiBold, K.ink, M, { maxLines: lines })] : alone(s, room, w)))));
     };
     const wait = Box(M.weight(1).fillMaxSize().background(K.box, RoundedCornerShape(16)).padding(12), { contentAlignment: Alignment.Center },
       say(ctx.loadError ? "No news yet" : ctx.state.quiet ? (mine ? "No new picks" : "No big news") : "Looking now", 15, SemiBold, K.ink, M, { maxLines: 2 }));
+    const show = (m, room, w, aim) => (all.length ? list(m, room, w, aim) : wait);
 
     let body;
     if (flat) {
-      const room = H - 16, free = W - 2 * E - 56, beside = free - side - 16;
-      const tight = !top || (linesOf(top.title, 13, beside - (far ? 46 * F : 0)) + 1) * 16.9 * F + 10 > room;   // a long headline in a low cell takes the place of the plate
-      body = Row(M.fillMaxSize().padding({ horizontal: E, vertical: 8 }), { horizontalArrangement: Arrangement.spacedBy(16), verticalAlignment: mid }, tight ? null : plate(K, "AI news", age, M.width(side).fillMaxHeight(), 20),
-        top ? list(all, room, 1, M.weight(1).fillMaxHeight(), !tight, tight ? free : beside, 15) : wait, star);
-    } else if (wide && H < 280) {
-      const free = H - 2 * E, beside = W - 2 * E - 16 - side;
-      const tight = !top || (linesOf(top.title, 13, beside - (far ? 46 * F : 0)) + 1) * 16.9 * F + 10 > free;
-      body = tight ? Column(M.fillMaxSize().padding(E), { verticalArrangement: Arrangement.spacedBy(8) }, flip(M.fillMaxWidth()), top ? list(all, free - 44, 3, M.weight(1), false, W - 2 * E, 15) : wait)
-        : Row(M.fillMaxSize().padding(E), { horizontalArrangement: Arrangement.spacedBy(16) },
-          Column(M.width(side).fillMaxHeight(), { verticalArrangement: Arrangement.spacedBy(8) }, plate(K, "Newest", age, M.fillMaxWidth().weight(1), H < 200 ? 20 : 34), flip(M.fillMaxWidth())),
-          list(all, free, 3, M.weight(1).fillMaxHeight(), true, beside, 15));
-    } else if (large) {
-      const high = 96 * Math.min(F, 1.3), room = H - 2 * E - high - 60, lead = top ? [17, 15].find(n => (linesOf(top.title, n, W - 2 * E - 16 - side) + 1) * n * 1.3 * F + 6 <= high) ?? 13 : 15;
-      body = Column(M.fillMaxSize().padding(E), { verticalArrangement: Arrangement.spacedBy(12) }, flip(M.fillMaxWidth()),
-        Row(M.fillMaxWidth().height(high), { horizontalArrangement: Arrangement.spacedBy(16) }, plate(K, "Newest", age, M.width(side).fillMaxHeight()),
-          top ? Column(M.weight(1).fillMaxHeight().clickable(openUrl(top.url)), { verticalArrangement: Arrangement.spacedBy(6, Alignment.CenterVertically) }, say(top.title, lead, SemiBold, K.ink, M, { maxLines: 5 }), meta(top, false, Math.min(lead, 15), W - 2 * E - 16 - side)) : wait),
-        top ? list(all.slice(1), room, 9, M.weight(1), false, W - 2 * E, 13) : Spacer(M.weight(1)));
+      body = Row(M.fillMaxSize().padding({ horizontal: E, vertical: 8 }), { horizontalArrangement: Arrangement.spacedBy(16), verticalAlignment: mid }, show(M.weight(1).fillMaxHeight(), H - 16, W - 2 * E - 56, 1), star);
+    } else if (wide && H < 280 && W >= 320) {   // a rail with the name and the switch, the stories beside it
+      const rail = 84 * Math.min(F, 1.3);
+      body = Row(M.fillMaxSize().padding(E), { horizontalArrangement: Arrangement.spacedBy(20) }, Column(M.width(rail).fillMaxHeight(), { verticalArrangement: Arrangement.SpaceBetween }, head(M), stack(M.fillMaxWidth().height(76))),
+        show(M.weight(1).fillMaxHeight(), H - 2 * E, W - 2 * E - 20 - rail, 2));
+    } else if (wide) {   // the name and the switch on 1 line
+      body = Column(M.fillMaxSize().padding(E), { verticalArrangement: Arrangement.spacedBy(8) }, Row(M.fillMaxWidth(), { verticalAlignment: mid }, head(M.weight(1)), flip(M.width(132 * Math.min(F, 1.3)).height(36))),
+        show(M.weight(1), H - 2 * E - 44, W - 2 * E, H < 280 ? 2 : 4));
     } else {
-      const low = H < 180, V = low ? 10 : E, high = low ? 32 : 36, room = H - 2 * V - high - 8 - (small ? 0 : 40 * Math.min(F, 1.3) + 8);
-      body = Column(M.fillMaxSize().padding({ horizontal: E, vertical: V }), { verticalArrangement: Arrangement.spacedBy(8) }, flip(M.fillMaxWidth(), high), small ? null : strip, top ? list(all, room, 9, M.weight(1), !small, W - 2 * E, 13) : wait);
+      const low = H < 180, V = low ? 10 : E, high = low ? 32 : 36;
+      body = Column(M.fillMaxSize().padding({ horizontal: E, vertical: V }), { verticalArrangement: Arrangement.spacedBy(8) }, small ? null : head(M), flip(M.fillMaxWidth().height(high)),
+        show(M.weight(1), H - 2 * V - high - 8 - (small ? 0 : 20 * F + 8), W - 2 * E, small ? 1 : 3));
     }
     return Surface({ color: K.ground, contentColor: K.ink }, body);
   },
