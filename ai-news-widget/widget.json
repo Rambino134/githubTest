@@ -1,4 +1,4 @@
-{"harness": "2.0", "platform": "android", "name": "AI Breakthroughs", "prompt": "Could you make me a widget that shows the absolutely newest ai breakthroughs and model releases",
-"look": {"level": 3, "style": "Newest plate", "move": "plate", "idea": "How new the newest AI story is", "hero": "the age of the newest story on an amber plate, its headline beside it", "archetype": "headline", "palette": "deep sky ground, white titles, amber plate, green for breakthroughs", "type": "Default, plate 28 Bold, rows 15 SemiBold over 15"},
-"hosts": ["hn.algolia.com"], "connector": null,
+{"harness": "2.0", "platform": "android", "name": "AI Breakthroughs", "prompt": "Could you make me a widget that shows the absolutely newest ai breakthroughs and model releases Change: Great could you make it so the news it gets is stronger and newer and leaks like reddit or x",
+"look": {"level": 3, "style": "Newest plate", "move": "plate", "idea": "How new the newest AI story is", "hero": "the age of the newest story on an amber plate, its headline beside it", "archetype": "headline", "palette": "deep sky ground, white titles, amber plate, green for breakthroughs, pink for leaks", "type": "Default, plate 28 Bold, rows 15 SemiBold over 15"},
+"hosts": ["hn.algolia.com", "www.testingcatalog.com"], "connector": null,
 "updates": [{"kind": "poll", "origin": "inferred", "minutes": 60}, {"kind": "clock", "origin": "inferred", "every": 30}]}
